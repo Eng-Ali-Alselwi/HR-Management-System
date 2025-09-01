@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام المكافآت - نظام إدارة الموارد البشرية</title>
+    <link rel="stylesheet" href="css/enhanced-style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <button class="hamburger-menu" id="hamburgerMenu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="logo">
+                <i class="fas fa-users-cog"></i>
+                <span>نظام إدارة الموارد البشرية</span>
+            </div>
+            <div class="header-search">
+                <div class="search-container">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" class="search-input" placeholder="البحث في النظام...">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sidebar Overlay for Mobile -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="container" style="display: flex; gap: 2rem; margin-top: 2rem;">
+                                 <!-- Sidebar -->
+         <aside class="sidebar" id="sidebar">
+             <!-- Sidebar Close Button (Mobile Only) -->
+             <button class="sidebar-close" title="إغلاق القائمة">
+                 <i class="fas fa-times"></i>
+             </button>
+             
+             <!-- Sidebar Search -->
+             <div class="sidebar-search">
+                 <div class="search-container">
+                     <i class="fas fa-search search-icon"></i>
+                     <input type="text" class="search-input" placeholder="البحث في القائمة...">
+                 </div>
+             </div>
+             
+             <nav>
+                 <ul class="sidebar-menu">
+                     <li><a href="dashboard.html"><i class="fas fa-home"></i> الرئيسية</a></li>
+                     <li><a href="employees.html"><i class="fas fa-users"></i> إدارة الموظفين</a></li>
+                     <li><a href="performance.html"><i class="fas fa-star"></i> تقييم الأداء</a></li>
+                     <li><a href="training.html"><i class="fas fa-graduation-cap"></i> التدريب والتطوير</a></li>
+                     <li><a href="rewards.html" class="active"><i class="fas fa-trophy"></i> المكافآت والحوافز</a></li>
+                     <li><a href="attendance.html"><i class="fas fa-clock"></i> الحضور والانصراف</a></li>
+                     <li><a href="payroll.html"><i class="fas fa-money-bill-wave"></i> كشوف الرواتب</a></li>
+                     <li><a href="reports.html"><i class="fas fa-chart-bar"></i> التقارير والإحصائيات</a></li>
+                 </ul>
+             </nav>
+         </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1 class="page-title">
+                    <i class="fas fa-trophy"></i>
+                    نظام المكافآت والحوافز
+                </h1>
+                <p class="page-subtitle">إدارة المكافآت والحوافز القائمة على الأداء</p>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="color: var(--primary-color);">
+                        <i class="fas fa-gift"></i>
+                    </div>
+                    <div class="stat-value">45,000 ريال</div>
+                    <div class="stat-label">إجمالي المكافآت</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon" style="color: var(--success-color);">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-value">89</div>
+                    <div class="stat-label">الموظفون المكافؤون</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon" style="color: var(--warning-color);">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-value">12</div>
+                    <div class="stat-label">المكافآت المعلقة</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon" style="color: var(--info-color);">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="stat-value">2,500 ريال</div>
+                    <div class="stat-label">متوسط المكافأة</div>
+                </div>
+            </div>
+                
+            <!-- Reward Categories -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-trophy"></i>
+                        فئات المكافآت
+                    </h2>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem;">
+                    <button class="btn btn-primary" onclick="openRewardCategoryModal()">
+                        <i class="fas fa-plus"></i>
+                        إضافة فئة جديدة
+                    </button>
+                </div>
+            </div>
+                    
+            <!-- Quick Actions -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-bolt"></i>
+                        إجراءات سريعة
+                    </h2>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                    <button class="btn btn-primary" onclick="openRewardModal()">
+                        <i class="fas fa-gift"></i>
+                        منح مكافأة جديدة
+                    </button>
+                    <button class="btn btn-secondary" onclick="distributeRewards()">
+                        <i class="fas fa-users"></i>
+                        توزيع المكافآت
+                    </button>
+                    <button class="btn btn-success" onclick="generateReport()">
+                        <i class="fas fa-chart-bar"></i>
+                        تقرير المكافآت
+                    </button>
+                    <button class="btn btn-warning" onclick="openRuleModal()">
+                        <i class="fas fa-cog"></i>
+                        إدارة القواعد
+                    </button>
+                </div>
+            </div>
+                
+            <!-- Recent Rewards -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-clock"></i>
+                        المكافآت الأخيرة
+                    </h2>
+                </div>
+                <div class="table-container">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>الإجراءات</th>
+                                <th>الحالة</th>
+                                <th>المبلغ</th>
+                                <th>النوع</th>
+                                <th>الموظف</th>
+                                <th>التاريخ</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="d-flex gap-2">
+                                        <button class="btn btn-outline btn-sm" title="عرض التفاصيل">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn btn-outline btn-sm" title="تعديل">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                                <td><span class="badge bg-success">ممنوحة</span></td>
+                                <td>3,000 ريال</td>
+                                <td>أداء متميز</td>
+                                <td>أحمد محمد السعيد</td>
+                                <td>2024-01-15</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="d-flex gap-2">
+                                        <button class="btn btn-outline btn-sm" title="عرض التفاصيل">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn btn-outline btn-sm" title="تعديل">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                                <td><span class="badge bg-success">ممنوحة</span></td>
+                                <td>1,500 ريال</td>
+                                <td>إكمال التدريب</td>
+                                <td>فاطمة علي أحمد</td>
+                                <td>2024-01-12</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="d-flex gap-2">
+                                        <button class="btn btn-outline btn-sm" title="عرض التفاصيل">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn btn-outline btn-sm" title="تعديل">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                                <td><span class="badge bg-warning">قيد المعالجة</span></td>
+                                <td>2,000 ريال</td>
+                                <td>ابتكار</td>
+                                <td>خالد سعد محمد</td>
+                                <td>2024-01-10</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+                
+        </main>
+    </div>
+    
+    <!-- Reward Modal -->
+    <div id="rewardModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">منح مكافأة جديدة</h3>
+                <button class="modal-close" onclick="closeRewardModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="rewardForm">
+                    <div class="form-group">
+                        <label class="form-label">اختر الموظف</label>
+                        <select class="form-control" required>
+                            <option>أحمد محمد - الموارد البشرية</option>
+                            <option>فاطمة أحمد - التقنية</option>
+                            <option>محمد علي - الإدارة</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">نوع المكافأة</label>
+                        <select class="form-control" required>
+                            <option>أداء متميز</option>
+                            <option>إكمال التدريب</option>
+                            <option>ابتكار</option>
+                            <option>حضور مثالي</option>
+                            <option>مكافأة خاصة</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">مبلغ المكافأة (ريال)</label>
+                        <input type="number" class="form-control" min="0" step="100" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">سبب المكافأة</label>
+                        <textarea class="form-control" rows="3" placeholder="اشرح سبب منح المكافأة..." required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">تاريخ المنح</label>
+                        <input type="date" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">ملاحظات إضافية</label>
+                        <textarea class="form-control" rows="2" placeholder="أي ملاحظات إضافية..."></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeRewardModal()">إلغاء</button>
+                <button class="btn btn-primary" onclick="saveReward()">منح المكافأة</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/script.js"></script>
+    <script src="js/rewards.js"></script>
+    <script src="js/responsive.js"></script>
+</body>
+</html>

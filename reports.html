@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التقارير والإحصائيات - نظام إدارة الموارد البشرية</title>
+    <link rel="stylesheet" href="css/enhanced-style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <button class="hamburger-menu" id="hamburgerMenu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="logo">
+                <i class="fas fa-users-cog"></i>
+                <span>نظام إدارة الموارد البشرية</span>
+            </div>
+            <div class="header-search">
+                <div class="search-container">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" class="search-input" placeholder="البحث في النظام...">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sidebar Overlay for Mobile -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="container" style="display: flex; gap: 2rem; margin-top: 2rem;">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <!-- Sidebar Close Button (Mobile Only) -->
+            <button class="sidebar-close" title="إغلاق القائمة">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <!-- Sidebar Search -->
+            <div class="sidebar-search">
+                <div class="search-container">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" class="search-input" placeholder="البحث في القائمة...">
+                </div>
+            </div>
+            
+            <nav>
+                <ul class="sidebar-menu">
+                    <li><a href="dashboard.html"><i class="fas fa-home"></i> الرئيسية</a></li>
+                    <li><a href="employees.html"><i class="fas fa-users"></i> إدارة الموظفين</a></li>
+                    <li><a href="performance.html"><i class="fas fa-star"></i> تقييم الأداء</a></li>
+                    <li><a href="training.html"><i class="fas fa-graduation-cap"></i> التدريب والتطوير</a></li>
+                    <li><a href="rewards.html"><i class="fas fa-trophy"></i> المكافآت والحوافز</a></li>
+                    <li><a href="attendance.html"><i class="fas fa-clock"></i> الحضور والانصراف</a></li>
+                    <li><a href="payroll.html"><i class="fas fa-money-bill-wave"></i> كشوف الرواتب</a></li>
+                    <li><a href="reports.html" class="active"><i class="fas fa-chart-bar"></i> التقارير والإحصائيات</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1 class="page-title">
+                    <i class="fas fa-chart-bar"></i>
+                    التقارير والإحصائيات
+                </h1>
+                <p class="page-subtitle">تقارير شاملة وإحصائيات تفصيلية لجميع جوانب إدارة الموارد البشرية</p>
+            </div>
+
+            <!-- Report Categories -->
+            <div class="stats-grid">
+                <div class="stat-card" onclick="showEmployeeReports()">
+                    <div class="stat-icon" style="color: var(--primary-color);">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-value">تقارير الموظفين</div>
+                    <div class="stat-label">إحصائيات وتقارير شاملة عن الموظفين</div>
+                </div>
+
+                <div class="stat-card" onclick="showAttendanceReports()">
+                    <div class="stat-icon" style="color: var(--success-color);">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-value">تقارير الحضور</div>
+                    <div class="stat-label">تقارير الحضور والانصراف والغياب</div>
+                </div>
+
+                <div class="stat-card" onclick="showPerformanceReports()">
+                    <div class="stat-icon" style="color: var(--warning-color);">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="stat-value">تقارير الأداء</div>
+                    <div class="stat-label">تقييمات الأداء والإنجازات</div>
+                </div>
+
+                <div class="stat-card" onclick="showPayrollReports()">
+                    <div class="stat-icon" style="color: var(--info-color);">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <div class="stat-value">تقارير الرواتب</div>
+                    <div class="stat-label">كشوف الرواتب والمكافآت</div>
+                </div>
+            </div>
+
+            <!-- Quick Report Generation -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-bolt"></i>
+                        إنشاء تقرير سريع
+                    </h2>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                    <button class="btn btn-primary" onclick="generateMonthlyReport()">
+                        <i class="fas fa-calendar-alt"></i>
+                        تقرير شهري شامل
+                    </button>
+                    <button class="btn btn-secondary" onclick="generateAttendanceReport()">
+                        <i class="fas fa-clock"></i>
+                        تقرير الحضور اليومي
+                    </button>
+                    <button class="btn btn-success" onclick="generatePerformanceReport()">
+                        <i class="fas fa-star"></i>
+                        تقرير الأداء الربع سنوي
+                    </button>
+                    <button class="btn btn-warning" onclick="generatePayrollReport()">
+                        <i class="fas fa-money-bill-wave"></i>
+                        تقرير الرواتب الشهري
+                    </button>
+                </div>
+            </div>
+
+            <!-- Report Filters -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-filter"></i>
+                        تخصيص التقرير
+                    </h2>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                    <div class="form-group">
+                        <label class="form-label">نوع التقرير</label>
+                        <select class="form-control" id="reportType">
+                            <option value="employees">تقرير الموظفين</option>
+                            <option value="attendance">تقرير الحضور</option>
+                            <option value="performance">تقرير الأداء</option>
+                            <option value="payroll">تقرير الرواتب</option>
+                            <option value="training">تقرير التدريب</option>
+                            <option value="comprehensive">تقرير شامل</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">الفترة الزمنية</label>
+                        <select class="form-control" id="timePeriod">
+                            <option value="daily">يومي</option>
+                            <option value="weekly">أسبوعي</option>
+                            <option value="monthly">شهري</option>
+                            <option value="quarterly">ربع سنوي</option>
+                            <option value="yearly">سنوي</option>
+                            <option value="custom">فترة مخصصة</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">القسم</label>
+                        <select class="form-control" id="departmentFilter">
+                            <option value="">جميع الأقسام</option>
+                            <option value="hr">الموارد البشرية</option>
+                            <option value="it">تقنية المعلومات</option>
+                            <option value="finance">الشؤون المالية</option>
+                            <option value="admin">الإدارة العامة</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">تنسيق التقرير</label>
+                        <select class="form-control" id="reportFormat">
+                            <option value="pdf">PDF</option>
+                            <option value="excel">Excel</option>
+                            <option value="word">Word</option>
+                            <option value="html">HTML</option>
+                        </select>
+                    </div>
+                </div>
+                <div style="margin-top: 1rem;">
+                    <button class="btn btn-primary" onclick="generateCustomReport()">
+                        <i class="fas fa-file-alt"></i>
+                        إنشاء التقرير المخصص
+                    </button>
+                </div>
+            </div>
+
+            <!-- Key Performance Indicators -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-tachometer-alt"></i>
+                        مؤشرات الأداء الرئيسية
+                    </h2>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem;">
+                    <div style="background: linear-gradient(135deg, var(--primary-color), var(--primary-dark)); color: white; padding: 1.5rem; border-radius: 12px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <h3 style="margin: 0; font-size: 2rem;">95.2%</h3>
+                                <p style="margin: 0; opacity: 0.9;">معدل الحضور الشهري</p>
+                            </div>
+                            <i class="fas fa-user-check" style="font-size: 2rem; opacity: 0.7;"></i>
+                        </div>
+                        <div style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.8;">
+                            <i class="fas fa-arrow-up"></i> +2.1% من الشهر الماضي
+                        </div>
+                    </div>
+
+                    <div style="background: linear-gradient(135deg, var(--success-color), #059669); color: white; padding: 1.5rem; border-radius: 12px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <h3 style="margin: 0; font-size: 2rem;">88.7%</h3>
+                                <p style="margin: 0; opacity: 0.9;">رضا الموظفين</p>
+                            </div>
+                            <i class="fas fa-smile" style="font-size: 2rem; opacity: 0.7;"></i>
+                        </div>
+                        <div style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.8;">
+                            <i class="fas fa-arrow-up"></i> +5.3% من الربع الماضي
+                        </div>
+                    </div>
+
+                    <div style="background: linear-gradient(135deg, var(--warning-color), #d97706); color: white; padding: 1.5rem; border-radius: 12px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <h3 style="margin: 0; font-size: 2rem;">4.2%</h3>
+                                <p style="margin: 0; opacity: 0.9;">معدل دوران الموظفين</p>
+                            </div>
+                            <i class="fas fa-exchange-alt" style="font-size: 2rem; opacity: 0.7;"></i>
+                        </div>
+                        <div style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.8;">
+                            <i class="fas fa-arrow-down"></i> -1.8% من السنة الماضية
+                        </div>
+                    </div>
+
+                    <div style="background: linear-gradient(135deg, var(--info-color), #0891b2); color: white; padding: 1.5rem; border-radius: 12px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <h3 style="margin: 0; font-size: 2rem;">76.4%</h3>
+                                <p style="margin: 0; opacity: 0.9;">إنجاز التدريب</p>
+                            </div>
+                            <i class="fas fa-graduation-cap" style="font-size: 2rem; opacity: 0.7;"></i>
+                        </div>
+                        <div style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.8;">
+                            <i class="fas fa-arrow-up"></i> +12.6% من الربع الماضي
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts and Analytics -->
+            <div class="charts-analytics-container" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">
+                            <i class="fas fa-chart-line"></i>
+                            اتجاه الحضور الشهري
+                        </h2>
+                    </div>
+                    <div style="padding: 1rem;">
+                        <div style="height: 200px; background: var(--background-color); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--secondary-color);">
+                            <div style="text-align: center;">
+                                <i class="fas fa-chart-line" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.5;"></i>
+                                <p>مخطط اتجاه الحضور الشهري</p>
+                                <p style="font-size: 0.9rem; opacity: 0.7;">يناير - ديسمبر 2024</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">
+                            <i class="fas fa-chart-pie"></i>
+                            توزيع الموظفين حسب الأقسام
+                        </h2>
+                    </div>
+                    <div style="padding: 1rem;">
+                        <div style="margin-bottom: 1rem;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span>الموارد البشرية</span>
+                                <span style="font-weight: 600;">437 موظف (35%)</span>
+                            </div>
+                            <div style="background: var(--background-color); height: 8px; border-radius: 4px;">
+                                <div style="background: var(--primary-color); height: 100%; width: 35%; border-radius: 4px;"></div>
+                            </div>
+                        </div>
+                        <div style="margin-bottom: 1rem;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span>تقنية المعلومات</span>
+                                <span style="font-weight: 600;">312 موظف (25%)</span>
+                            </div>
+                            <div style="background: var(--background-color); height: 8px; border-radius: 4px;">
+                                <div style="background: var(--secondary-color); height: 100%; width: 25%; border-radius: 4px;"></div>
+                            </div>
+                        </div>
+                        <div style="margin-bottom: 1rem;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span>الشؤون المالية</span>
+                                <span style="font-weight: 600;">249 موظف (20%)</span>
+                            </div>
+                            <div style="background: var(--background-color); height: 8px; border-radius: 4px;">
+                                <div style="background: var(--success-color); height: 100%; width: 20%; border-radius: 4px;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span>أقسام أخرى</span>
+                                <span style="font-weight: 600;">249 موظف (20%)</span>
+                            </div>
+                            <div style="background: var(--background-color); height: 8px; border-radius: 4px;">
+                                <div style="background: var(--warning-color); height: 100%; width: 20%; border-radius: 4px;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Reports -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-history"></i>
+                        التقارير الأخيرة
+                    </h2>
+                </div>
+                <div class="table-container">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>اسم التقرير</th>
+                                <th>النوع</th>
+                                <th>الفترة</th>
+                                <th>تاريخ الإنشاء</th>
+                                <th>الحالة</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>تقرير الحضور الشهري - يناير 2024</td>
+                                <td>الحضور والانصراف</td>
+                                <td>شهري</td>
+                                <td>2024-01-31</td>
+                                <td><span class="btn btn-success" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;">مكتمل</span></td>
+                                <td>
+                                    <button class="btn btn-primary" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;" onclick="downloadReport('attendance_jan_2024')">
+                                        <i class="fas fa-download"></i>
+                                    </button>
+                                    <button class="btn btn-secondary" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;" onclick="viewReport('attendance_jan_2024')">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>تقرير الأداء الربع سنوي - Q4 2023</td>
+                                <td>تقييم الأداء</td>
+                                <td>ربع سنوي</td>
+                                <td>2024-01-15</td>
+                                <td><span class="btn btn-success" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;">مكتمل</span></td>
+                                <td>
+                                    <button class="btn btn-primary" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;" onclick="downloadReport('performance_q4_2023')">
+                                        <i class="fas fa-download"></i>
+                                    </button>
+                                    <button class="btn btn-secondary" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;" onclick="viewReport('performance_q4_2023')">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>تقرير الرواتب - ديسمبر 2023</td>
+                                <td>الرواتب والمكافآت</td>
+                                <td>شهري</td>
+                                <td>2024-01-05</td>
+                                <td><span class="btn btn-success" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;">مكتمل</span></td>
+                                <td>
+                                    <button class="btn btn-primary" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;" onclick="downloadReport('payroll_dec_2023')">
+                                        <i class="fas fa-download"></i>
+                                    </button>
+                                    <button class="btn btn-secondary" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;" onclick="viewReport('payroll_dec_2023')">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>تقرير التدريب السنوي - 2023</td>
+                                <td>التدريب والتطوير</td>
+                                <td>سنوي</td>
+                                <td>2024-01-02</td>
+                                <td><span class="btn btn-warning" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;">قيد المعالجة</span></td>
+                                <td>
+                                    <button class="btn btn-secondary" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;" onclick="viewReport('training_2023')">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Export Options -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-download"></i>
+                        خيارات التصدير المتقدمة
+                    </h2>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                    <button class="btn btn-primary" onclick="exportAllData()">
+                        <i class="fas fa-database"></i>
+                        تصدير جميع البيانات
+                    </button>
+                    <button class="btn btn-secondary" onclick="exportEmployeeData()">
+                        <i class="fas fa-users"></i>
+                        تصدير بيانات الموظفين
+                    </button>
+                    <button class="btn btn-success" onclick="exportAttendanceData()">
+                        <i class="fas fa-clock"></i>
+                        تصدير بيانات الحضور
+                    </button>
+                    <button class="btn btn-warning" onclick="exportPayrollData()">
+                        <i class="fas fa-money-bill-wave"></i>
+                        تصدير بيانات الرواتب
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function showEmployeeReports() {
+            alert('عرض تقارير الموظفين');
+        }
+
+        function showAttendanceReports() {
+            alert('عرض تقارير الحضور');
+        }
+
+        function showPerformanceReports() {
+            alert('عرض تقارير الأداء');
+        }
+
+        function showPayrollReports() {
+            alert('عرض تقارير الرواتب');
+        }
+
+        function generateMonthlyReport() {
+            alert('جاري إنشاء التقرير الشهري الشامل...');
+        }
+
+        function generateAttendanceReport() {
+            alert('جاري إنشاء تقرير الحضور اليومي...');
+        }
+
+        function generatePerformanceReport() {
+            alert('جاري إنشاء تقرير الأداء الربع سنوي...');
+        }
+
+        function generatePayrollReport() {
+            alert('جاري إنشاء تقرير الرواتب الشهري...');
+        }
+
+        function generateCustomReport() {
+            const reportType = document.getElementById('reportType').value;
+            const timePeriod = document.getElementById('timePeriod').value;
+            const department = document.getElementById('departmentFilter').value;
+            const format = document.getElementById('reportFormat').value;
+            
+            alert(`جاري إنشاء تقرير مخصص:\nالنوع: ${reportType}\nالفترة: ${timePeriod}\nالقسم: ${department || 'جميع الأقسام'}\nالتنسيق: ${format}`);
+        }
+
+        function downloadReport(reportId) {
+            alert(`جاري تحميل التقرير: ${reportId}`);
+        }
+
+        function viewReport(reportId) {
+            alert(`عرض التقرير: ${reportId}`);
+        }
+
+        function exportAllData() {
+            alert('جاري تصدير جميع البيانات...');
+        }
+
+        function exportEmployeeData() {
+            alert('جاري تصدير بيانات الموظفين...');
+        }
+
+        function exportAttendanceData() {
+            alert('جاري تصدير بيانات الحضور...');
+        }
+
+        function exportPayrollData() {
+            alert('جاري تصدير بيانات الرواتب...');
+        }
+
+        // Add interactive features to stat cards
+        document.addEventListener('DOMContentLoaded', function() {
+            const statCards = document.querySelectorAll('.stat-card');
+            statCards.forEach(card => {
+                card.style.cursor = 'pointer';
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px) scale(1.02)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+        });
+    </script>
+    
+    <script src="js/responsive.js"></script>
+</body>
+</html>
+

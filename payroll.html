@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كشوف الرواتب - نظام إدارة الموارد البشرية</title>
+    <link rel="stylesheet" href="css/enhanced-style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <button class="hamburger-menu" id="hamburgerMenu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="logo">
+                <i class="fas fa-users-cog"></i>
+                <span>نظام إدارة الموارد البشرية</span>
+            </div>
+            <div class="header-search">
+                <div class="search-container">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" class="search-input" placeholder="البحث في النظام...">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sidebar Overlay for Mobile -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="container" style="display: flex; gap: 2rem; margin-top: 2rem;">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <!-- Sidebar Close Button (Mobile Only) -->
+            <button class="sidebar-close" title="إغلاق القائمة">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <!-- Sidebar Search -->
+            <div class="sidebar-search">
+                <div class="search-container">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" class="search-input" placeholder="البحث في القائمة...">
+                </div>
+            </div>
+            
+            <nav>
+                <ul class="sidebar-menu">
+                    <li><a href="dashboard.html"><i class="fas fa-home"></i> الرئيسية</a></li>
+                    <li><a href="employees.html"><i class="fas fa-users"></i> إدارة الموظفين</a></li>
+                    <li><a href="performance.html"><i class="fas fa-star"></i> تقييم الأداء</a></li>
+                    <li><a href="training.html"><i class="fas fa-graduation-cap"></i> التدريب والتطوير</a></li>
+                    <li><a href="rewards.html"><i class="fas fa-trophy"></i> المكافآت والحوافز</a></li>
+                    <li><a href="attendance.html"><i class="fas fa-clock"></i> الحضور والانصراف</a></li>
+                    <li><a href="payroll.html" class="active"><i class="fas fa-money-bill-wave"></i> كشوف الرواتب</a></li>
+                    <li><a href="reports.html"><i class="fas fa-chart-bar"></i> التقارير والإحصائيات</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1 class="page-title">
+                    <i class="fas fa-money-bill-wave"></i>
+                    إدارة كشوف الرواتب
+                </h1>
+                <p class="page-subtitle">إدارة ومعالجة رواتب الموظفين والمكافآت والاستقطاعات</p>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="color: var(--success-color);">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <div class="stat-value">2,847,500</div>
+                    <div class="stat-label">إجمالي الرواتب الشهرية (ريال)</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon" style="color: var(--primary-color);">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-value">1,247</div>
+                    <div class="stat-label">عدد الموظفين المستحقين</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon" style="color: var(--warning-color);">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div class="stat-value">156,750</div>
+                    <div class="stat-label">إجمالي المكافآت (ريال)</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon" style="color: var(--info-color);">
+                        <i class="fas fa-minus-circle"></i>
+                    </div>
+                    <div class="stat-value">89,250</div>
+                    <div class="stat-label">إجمالي الاستقطاعات (ريال)</div>
+                </div>
+            </div>
+
+            <!-- Payroll Actions -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-bolt"></i>
+                        إجراءات كشف الراتب
+                    </h2>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                    <button class="btn btn-primary" onclick="generatePayroll()">
+                        <i class="fas fa-calculator"></i>
+                        إنشاء كشف راتب جديد
+                    </button>
+                    <button class="btn btn-secondary" onclick="processPayroll()">
+                        <i class="fas fa-cogs"></i>
+                        معالجة الرواتب
+                    </button>
+                    <button class="btn btn-success" onclick="approvePayroll()">
+                        <i class="fas fa-check"></i>
+                        اعتماد الرواتب
+                    </button>
+                    <button class="btn btn-warning" onclick="exportPayroll()">
+                        <i class="fas fa-download"></i>
+                        تصدير كشوف الرواتب
+                    </button>
+                </div>
+            </div>
+
+            <!-- Payroll Filters -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-filter"></i>
+                        البحث والتصفية
+                    </h2>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                    <div class="form-group">
+                        <label class="form-label">البحث بالاسم أو الرقم الوظيفي</label>
+                        <div class="input-group">
+                            <i class="fas fa-search"></i>
+                            <input type="text" class="form-control" id="searchEmployee" placeholder="ابحث عن موظف...">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">القسم</label>
+                        <select class="form-control" id="departmentFilter">
+                            <option value="">جميع الأقسام</option>
+                            <option value="hr">الموارد البشرية</option>
+                            <option value="it">تقنية المعلومات</option>
+                            <option value="finance">الشؤون المالية</option>
+                            <option value="admin">الإدارة العامة</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">الشهر</label>
+                        <select class="form-control" id="monthFilter">
+                            <option value="2024-01">يناير 2024</option>
+                            <option value="2023-12">ديسمبر 2023</option>
+                            <option value="2023-11">نوفمبر 2023</option>
+                            <option value="2023-10">أكتوبر 2023</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">حالة الراتب</label>
+                        <select class="form-control" id="statusFilter">
+                            <option value="">جميع الحالات</option>
+                            <option value="pending">قيد المعالجة</option>
+                            <option value="approved">معتمد</option>
+                            <option value="paid">مدفوع</option>
+                            <option value="hold">معلق</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payroll Table -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-list"></i>
+                        كشوف الرواتب الشهرية - يناير 2024
+                    </h2>
+                </div>
+                <div class="table-container">
+                    <table class="table" id="payrollTable">
+                        <thead>
+                            <tr>
+                                <th>الرقم الوظيفي</th>
+                                <th>اسم الموظف</th>
+                                <th>القسم</th>
+                                <th>الراتب الأساسي</th>
+                                <th>البدلات</th>
+                                <th>المكافآت</th>
+                                <th>الاستقطاعات</th>
+                                <th>صافي الراتب</th>
+                                <th>الحالة</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="payrollTableBody">
+                            <tr>
+                                <td>EMP001</td>
+                                <td>أحمد محمد السعيد</td>
+                                <td>الموارد البشرية</td>
+                                <td>8,500 ريال</td>
+                                <td>1,200 ريال</td>
+                                <td>500 ريال</td>
+                                <td>850 ريال</td>
+                                <td><strong style="color: var(--success-color);">9,350 ريال</strong></td>
+                                <td><span class="btn btn-success" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;">مدفوع</span></td>
+                                <td>
+                                    <button class="btn btn-primary" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;" onclick="viewPayslip('EMP001')">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn btn-secondary" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;" onclick="editPayroll('EMP001')">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>EMP002</td>
+                                <td>فاطمة علي أحمد</td>
+                                <td>تقنية المعلومات</td>
+                                <td>9,200 ريال</td>
+                                <td>1,500 ريال</td>
+                                <td>750 ريال</td>
+                                <td>920 ريال</td>
+                                <td><strong style="color: var(--success-color);">10,530 ريال</strong></td>
+                                <td><span class="btn btn-warning" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;">معتمد</span></td>
+                                <td>
+                                    <button class="btn btn-primary" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;" onclick="viewPayslip('EMP002')">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn btn-secondary" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;" onclick="editPayroll('EMP002')">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>EMP003</td>
+                                <td>خالد سعد محمد</td>
+                                <td>الشؤون المالية</td>
+                                <td>7,800 ريال</td>
+                                <td>1,000 ريال</td>
+                                <td>300 ريال</td>
+                                <td>780 ريال</td>
+                                <td><strong style="color: var(--success-color);">8,320 ريال</strong></td>
+                                <td><span class="btn btn-info" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;">قيد المعالجة</span></td>
+                                <td>
+                                    <button class="btn btn-primary" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;" onclick="viewPayslip('EMP003')">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn btn-secondary" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;" onclick="editPayroll('EMP003')">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>EMP004</td>
+                                <td>نورا عبدالله</td>
+                                <td>الإدارة العامة</td>
+                                <td>6,500 ريال</td>
+                                <td>800 ريال</td>
+                                <td>400 ريال</td>
+                                <td>650 ريال</td>
+                                <td><strong style="color: var(--success-color);">7,050 ريال</strong></td>
+                                <td><span class="btn btn-success" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;">مدفوع</span></td>
+                                <td>
+                                    <button class="btn btn-primary" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;" onclick="viewPayslip('EMP004')">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn btn-secondary" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;" onclick="editPayroll('EMP004')">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>EMP005</td>
+                                <td>سارة أحمد علي</td>
+                                <td>الموارد البشرية</td>
+                                <td>7,200 ريال</td>
+                                <td>900 ريال</td>
+                                <td>350 ريال</td>
+                                <td>720 ريال</td>
+                                <td><strong style="color: var(--success-color);">7,730 ريال</strong></td>
+                                <td><span class="btn btn-danger" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;">معلق</span></td>
+                                <td>
+                                    <button class="btn btn-primary" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;" onclick="viewPayslip('EMP005')">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn btn-secondary" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;" onclick="editPayroll('EMP005')">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Payroll Summary -->
+            <div class="payroll-summary-container" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">
+                            <i class="fas fa-chart-pie"></i>
+                            ملخص الرواتب الشهرية
+                        </h2>
+                    </div>
+                    <div style="padding: 1rem;">
+                        <div style="margin-bottom: 1rem;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span>الرواتب الأساسية</span>
+                                <span style="color: var(--primary-color); font-weight: 600;">2,400,000 ريال</span>
+                            </div>
+                        </div>
+                        <div style="margin-bottom: 1rem;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span>البدلات</span>
+                                <span style="color: var(--secondary-color); font-weight: 600;">360,000 ريال</span>
+                            </div>
+                        </div>
+                        <div style="margin-bottom: 1rem;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span>المكافآت</span>
+                                <span style="color: var(--success-color); font-weight: 600;">156,750 ريال</span>
+                            </div>
+                        </div>
+                        <div style="margin-bottom: 1rem;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span>الاستقطاعات</span>
+                                <span style="color: var(--danger-color); font-weight: 600;">-89,250 ريال</span>
+                            </div>
+                        </div>
+                        <hr style="margin: 1rem 0; border: 1px solid var(--background-color);">
+                        <div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span><strong>صافي الرواتب</strong></span>
+                                <span style="color: var(--success-color); font-weight: 700; font-size: 1.1rem;">2,827,500 ريال</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">
+                            <i class="fas fa-chart-bar"></i>
+                            إحصائيات الدفع
+                        </h2>
+                    </div>
+                    <div style="padding: 1rem;">
+                        <div style="margin-bottom: 1rem;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span>مدفوع</span>
+                                <span style="color: var(--success-color); font-weight: 600;">856 موظف (68.6%)</span>
+                            </div>
+                            <div style="background: var(--background-color); height: 8px; border-radius: 4px;">
+                                <div style="background: var(--success-color); height: 100%; width: 68.6%; border-radius: 4px;"></div>
+                            </div>
+                        </div>
+                        <div style="margin-bottom: 1rem;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span>معتمد</span>
+                                <span style="color: var(--warning-color); font-weight: 600;">234 موظف (18.8%)</span>
+                            </div>
+                            <div style="background: var(--background-color); height: 8px; border-radius: 4px;">
+                                <div style="background: var(--warning-color); height: 100%; width: 18.8%; border-radius: 4px;"></div>
+                            </div>
+                        </div>
+                        <div style="margin-bottom: 1rem;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span>قيد المعالجة</span>
+                                <span style="color: var(--info-color); font-weight: 600;">123 موظف (9.9%)</span>
+                            </div>
+                            <div style="background: var(--background-color); height: 8px; border-radius: 4px;">
+                                <div style="background: var(--info-color); height: 100%; width: 9.9%; border-radius: 4px;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span>معلق</span>
+                                <span style="color: var(--danger-color); font-weight: 600;">34 موظف (2.7%)</span>
+                            </div>
+                            <div style="background: var(--background-color); height: 8px; border-radius: 4px;">
+                                <div style="background: var(--danger-color); height: 100%; width: 2.7%; border-radius: 4px;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- View Payslip Modal -->
+    <div class="modal" id="payslipModal">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header">
+                <h3 class="modal-title">كشف راتب - يناير 2024</h3>
+                <button class="modal-close" onclick="closeModal('payslipModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div style="text-align: center; margin-bottom: 2rem;">
+                    <h4 id="payslipEmployeeName">أحمد محمد السعيد</h4>
+                    <p>الرقم الوظيفي: <span id="payslipEmployeeId">EMP001</span></p>
+                    <p>القسم: <span id="payslipDepartment">الموارد البشرية</span></p>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                    <div>
+                        <h5 style="color: var(--success-color); margin-bottom: 1rem;">الاستحقاقات</h5>
+                        <div style="margin-bottom: 0.5rem; display: flex; justify-content: space-between;">
+                            <span>الراتب الأساسي:</span>
+                            <span>8,500 ريال</span>
+                        </div>
+                        <div style="margin-bottom: 0.5rem; display: flex; justify-content: space-between;">
+                            <span>بدل السكن:</span>
+                            <span>800 ريال</span>
+                        </div>
+                        <div style="margin-bottom: 0.5rem; display: flex; justify-content: space-between;">
+                            <span>بدل المواصلات:</span>
+                            <span>400 ريال</span>
+                        </div>
+                        <div style="margin-bottom: 0.5rem; display: flex; justify-content: space-between;">
+                            <span>مكافأة الأداء:</span>
+                            <span>500 ريال</span>
+                        </div>
+                        <hr>
+                        <div style="display: flex; justify-content: space-between; font-weight: 600;">
+                            <span>إجمالي الاستحقاقات:</span>
+                            <span>10,200 ريال</span>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h5 style="color: var(--danger-color); margin-bottom: 1rem;">الاستقطاعات</h5>
+                        <div style="margin-bottom: 0.5rem; display: flex; justify-content: space-between;">
+                            <span>التأمينات الاجتماعية:</span>
+                            <span>850 ريال</span>
+                        </div>
+                        <div style="margin-bottom: 0.5rem; display: flex; justify-content: space-between;">
+                            <span>ضريبة الدخل:</span>
+                            <span>0 ريال</span>
+                        </div>
+                        <div style="margin-bottom: 0.5rem; display: flex; justify-content: space-between;">
+                            <span>قرض الموظفين:</span>
+                            <span>0 ريال</span>
+                        </div>
+                        <div style="margin-bottom: 0.5rem; display: flex; justify-content: space-between;">
+                            <span>أخرى:</span>
+                            <span>0 ريال</span>
+                        </div>
+                        <hr>
+                        <div style="display: flex; justify-content: space-between; font-weight: 600;">
+                            <span>إجمالي الاستقطاعات:</span>
+                            <span>850 ريال</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="background: var(--background-color); padding: 1rem; border-radius: 8px; margin-top: 2rem; text-align: center;">
+                    <h4 style="color: var(--primary-color);">صافي الراتب: 9,350 ريال</h4>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('payslipModal')">إغلاق</button>
+                <button class="btn btn-primary" onclick="printPayslip()">
+                    <i class="fas fa-print"></i>
+                    طباعة
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Payroll Modal -->
+    <div class="modal" id="editPayrollModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">تعديل كشف الراتب</h3>
+                <button class="modal-close" onclick="closeModal('editPayrollModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="editPayrollForm">
+                    <div class="form-group">
+                        <label class="form-label">اسم الموظف</label>
+                        <input type="text" class="form-control" id="editEmployeeName" readonly>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label class="form-label">الراتب الأساسي</label>
+                            <input type="number" class="form-control" id="editBasicSalary">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">بدل السكن</label>
+                            <input type="number" class="form-control" id="editHousingAllowance">
+                        </div>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label class="form-label">بدل المواصلات</label>
+                            <input type="number" class="form-control" id="editTransportAllowance">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">مكافأة الأداء</label>
+                            <input type="number" class="form-control" id="editPerformanceBonus">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">استقطاعات إضافية</label>
+                        <input type="number" class="form-control" id="editDeductions">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">ملاحظات</label>
+                        <textarea class="form-control" id="editNotes" rows="3" placeholder="أضف ملاحظات..."></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('editPayrollModal')">إلغاء</button>
+                <button class="btn btn-primary" onclick="savePayrollChanges()">حفظ التغييرات</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample payroll data
+        const payrollData = [
+            { id: 'EMP001', name: 'أحمد محمد السعيد', department: 'الموارد البشرية', basicSalary: 8500, allowances: 1200, bonuses: 500, deductions: 850, netSalary: 9350, status: 'paid' },
+            { id: 'EMP002', name: 'فاطمة علي أحمد', department: 'تقنية المعلومات', basicSalary: 9200, allowances: 1500, bonuses: 750, deductions: 920, netSalary: 10530, status: 'approved' },
+            { id: 'EMP003', name: 'خالد سعد محمد', department: 'الشؤون المالية', basicSalary: 7800, allowances: 1000, bonuses: 300, deductions: 780, netSalary: 8320, status: 'pending' },
+            { id: 'EMP004', name: 'نورا عبدالله', department: 'الإدارة العامة', basicSalary: 6500, allowances: 800, bonuses: 400, deductions: 650, netSalary: 7050, status: 'paid' },
+            { id: 'EMP005', name: 'سارة أحمد علي', department: 'الموارد البشرية', basicSalary: 7200, allowances: 900, bonuses: 350, deductions: 720, netSalary: 7730, status: 'hold' }
+        ];
+
+        function generatePayroll() {
+            alert('جاري إنشاء كشف راتب جديد...');
+        }
+
+        function processPayroll() {
+            alert('جاري معالجة الرواتب...');
+        }
+
+        function approvePayroll() {
+            alert('تم اعتماد الرواتب بنجاح');
+        }
+
+        function exportPayroll() {
+            alert('جاري تصدير كشوف الرواتب...');
+        }
+
+        function viewPayslip(employeeId) {
+            const employee = payrollData.find(emp => emp.id === employeeId);
+            if (employee) {
+                document.getElementById('payslipEmployeeName').textContent = employee.name;
+                document.getElementById('payslipEmployeeId').textContent = employee.id;
+                document.getElementById('payslipDepartment').textContent = employee.department;
+                document.getElementById('payslipModal').style.display = 'block';
+            }
+        }
+
+        function editPayroll(employeeId) {
+            const employee = payrollData.find(emp => emp.id === employeeId);
+            if (employee) {
+                document.getElementById('editEmployeeName').value = employee.name;
+                document.getElementById('editBasicSalary').value = employee.basicSalary;
+                document.getElementById('editHousingAllowance').value = 800;
+                document.getElementById('editTransportAllowance').value = 400;
+                document.getElementById('editPerformanceBonus').value = employee.bonuses;
+                document.getElementById('editDeductions').value = employee.deductions;
+                document.getElementById('editPayrollModal').style.display = 'block';
+            }
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        function printPayslip() {
+            alert('جاري طباعة كشف الراتب...');
+        }
+
+        function savePayrollChanges() {
+            alert('تم حفظ التغييرات بنجاح');
+            closeModal('editPayrollModal');
+        }
+
+        // Search and filter functionality
+        document.getElementById('searchEmployee').addEventListener('input', function() {
+            console.log('البحث عن:', this.value);
+        });
+
+        document.getElementById('departmentFilter').addEventListener('change', function() {
+            console.log('تصفية القسم:', this.value);
+        });
+
+        document.getElementById('monthFilter').addEventListener('change', function() {
+            console.log('تصفية الشهر:', this.value);
+        });
+
+        document.getElementById('statusFilter').addEventListener('change', function() {
+            console.log('تصفية الحالة:', this.value);
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', function(event) {
+            const payslipModal = document.getElementById('payslipModal');
+            const editModal = document.getElementById('editPayrollModal');
+            
+            if (event.target === payslipModal) {
+                closeModal('payslipModal');
+            }
+            if (event.target === editModal) {
+                closeModal('editPayrollModal');
+            }
+        });
+    </script>
+    
+    <script src="js/responsive.js"></script>
+</body>
+</html>
+

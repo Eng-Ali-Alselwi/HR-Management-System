@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم الإدارية - نظام إدارة الموارد البشرية</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/enhanced-style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <button class="hamburger-menu" id="hamburgerMenu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="logo">
+                <i class="fas fa-users-cog"></i>
+                <span>نظام إدارة الموارد البشرية</span>
+            </div>
+            <div class="header-search">
+                <div class="search-container">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" class="search-input" placeholder="البحث في النظام...">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sidebar Overlay for Mobile -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="container" style="display: flex; gap: 2rem;">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <!-- Sidebar Close Button (Mobile Only) -->
+            <button class="sidebar-close" title="إغلاق القائمة">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <!-- Sidebar Search -->
+            <div class="sidebar-search">
+                <div class="search-container">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" class="search-input" placeholder="البحث في القائمة...">
+                </div>
+            </div>
+            
+            <nav>
+                <ul class="sidebar-menu">
+                    <li><a href="dashboard.html" class="active"><i class="fas fa-home"></i> الرئيسية</a></li>
+                    <li><a href="employees.html"><i class="fas fa-users"></i> إدارة الموظفين</a></li>
+                    <li><a href="performance.html"><i class="fas fa-star"></i> تقييم الأداء</a></li>
+                    <li><a href="training.html"><i class="fas fa-graduation-cap"></i> التدريب والتطوير</a></li>
+                    <li><a href="rewards.html"><i class="fas fa-trophy"></i> المكافآت والحوافز</a></li>
+                    <li><a href="attendance.html"><i class="fas fa-clock"></i> الحضور والانصراف</a></li>
+                    <li><a href="payroll.html"><i class="fas fa-money-bill-wave"></i> كشوف الرواتب</a></li>
+                    <li><a href="reports.html"><i class="fas fa-chart-bar"></i> التقارير والإحصائيات</a></li>
+                </ul>
+            </nav>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1 class="page-title">
+                    <i class="fas fa-home"></i>
+                    لوحة التحكم الإدارية
+                </h1>
+                <p class="page-subtitle">مرحباً بك في نظام إدارة الموارد البشرية</p>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="color: var(--primary-color);">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-value">456</div>
+                    <div class="stat-label">إجمالي الموظفين</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon" style="color: var(--success-color);">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <div class="stat-value">423</div>
+                    <div class="stat-label">الموظفون النشطون</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon" style="color: var(--warning-color);">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="stat-value">89</div>
+                    <div class="stat-label">في التدريب</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon" style="color: var(--info-color);">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="stat-value">92%</div>
+                    <div class="stat-label">معدل الرضا</div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-bolt"></i>
+                        إجراءات سريعة
+                    </h2>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                    <button class="btn btn-primary" onclick="openAddEmployeeModal()">
+                        <i class="fas fa-user-plus"></i>
+                        إضافة موظف جديد
+                    </button>
+                    <button class="btn btn-secondary" onclick="openAddTrainingModal()">
+                        <i class="fas fa-graduation-cap"></i>
+                        إضافة دورة تدريبية
+                    </button>
+                    <button class="btn btn-success" onclick="window.location.href='performance.html'">
+                        <i class="fas fa-star"></i>
+                        تقييم الأداء
+                    </button>
+                    <button class="btn btn-warning" onclick="window.location.href='reports.html'">
+                        <i class="fas fa-chart-bar"></i>
+                        عرض التقارير
+                    </button>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-clock"></i>
+                        النشاطات الأخيرة
+                    </h2>
+                </div>
+                <div class="table-container">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>النشاط</th>
+                                <th>المستخدم</th>
+                                <th>التاريخ</th>
+                                <th>الحالة</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>إضافة موظف جديد</td>
+                                <td>أحمد محمد</td>
+                                <td>منذ 5 دقائق</td>
+                                <td><span class="badge bg-success">مكتمل</span></td>
+                            </tr>
+                            <tr>
+                                <td>تحديث بيانات الموظف</td>
+                                <td>فاطمة علي</td>
+                                <td>منذ 15 دقيقة</td>
+                                <td><span class="badge bg-success">مكتمل</span></td>
+                            </tr>
+                            <tr>
+                                <td>إضافة دورة تدريبية</td>
+                                <td>خالد سعد</td>
+                                <td>منذ ساعة</td>
+                                <td><span class="badge bg-warning">قيد المعالجة</span></td>
+                            </tr>
+                            <tr>
+                                <td>تقييم أداء الموظفين</td>
+                                <td>سارة أحمد</td>
+                                <td>منذ ساعتين</td>
+                                <td><span class="badge bg-info">قيد المراجعة</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Employee Modal -->
+    <div id="addEmployeeModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-user-plus"></i> إضافة موظف جديد</h2>
+                <button class="close-btn" onclick="closeAddEmployeeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="addEmployeeForm" onsubmit="handleAddEmployee(event)">
+                <div class="form-group">
+                    <label for="employeeName">الاسم الكامل *</label>
+                    <input type="text" id="employeeName" name="employeeName" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="employeeEmail">البريد الإلكتروني *</label>
+                        <input type="email" id="employeeEmail" name="employeeEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="employeePhone">رقم الهاتف *</label>
+                        <input type="tel" id="employeePhone" name="employeePhone" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="employeePosition">المنصب الوظيفي *</label>
+                        <select id="employeePosition" name="employeePosition" required>
+                            <option value="">اختر المنصب</option>
+                            <option value="مدير">مدير</option>
+                            <option value="مطور">مطور</option>
+                            <option value="مصمم">مصمم</option>
+                            <option value="محاسب">محاسب</option>
+                            <option value="موظف إداري">موظف إداري</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="employeeDepartment">القسم *</label>
+                        <select id="employeeDepartment" name="employeeDepartment" required>
+                            <option value="">اختر القسم</option>
+                            <option value="تقنية المعلومات">تقنية المعلومات</option>
+                            <option value="الموارد البشرية">الموارد البشرية</option>
+                            <option value="المالية">المالية</option>
+                            <option value="التسويق">التسويق</option>
+                            <option value="الإدارة">الإدارة</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="employeeSalary">الراتب الأساسي *</label>
+                        <input type="number" id="employeeSalary" name="employeeSalary" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="employeeHireDate">تاريخ التعيين *</label>
+                        <input type="date" id="employeeHireDate" name="employeeHireDate" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="employeeAddress">العنوان</label>
+                    <textarea id="employeeAddress" name="employeeAddress" rows="3"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeAddEmployeeModal()">إلغاء</button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i>
+                        حفظ الموظف
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Training Course Modal -->
+    <div id="addTrainingModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-graduation-cap"></i> إضافة دورة تدريبية جديدة</h2>
+                <button class="close-btn" onclick="closeAddTrainingModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="addTrainingForm" onsubmit="handleAddTraining(event)">
+                <div class="form-group">
+                    <label for="courseName">اسم الدورة *</label>
+                    <input type="text" id="courseName" name="courseName" required>
+                </div>
+                <div class="form-group">
+                    <label for="courseDescription">وصف الدورة *</label>
+                    <textarea id="courseDescription" name="courseDescription" rows="3" required></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="courseInstructor">المدرب *</label>
+                        <input type="text" id="courseInstructor" name="courseInstructor" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="courseDuration">مدة الدورة (بالساعات) *</label>
+                        <input type="number" id="courseDuration" name="courseDuration" min="1" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="courseStartDate">تاريخ البداية *</label>
+                        <input type="date" id="courseStartDate" name="courseStartDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="courseEndDate">تاريخ النهاية *</label>
+                        <input type="date" id="courseEndDate" name="courseEndDate" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="courseCapacity">السعة القصوى *</label>
+                        <input type="number" id="courseCapacity" name="courseCapacity" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="courseType">نوع الدورة *</label>
+                        <select id="courseType" name="courseType" required>
+                            <option value="">اختر النوع</option>
+                            <option value="تقني">تقني</option>
+                            <option value="إداري">إداري</option>
+                            <option value="مهارات شخصية">مهارات شخصية</option>
+                            <option value="قيادة">قيادة</option>
+                            <option value="أخرى">أخرى</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="courseLocation">مكان التدريب</label>
+                    <input type="text" id="courseLocation" name="courseLocation">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeAddTrainingModal()">إلغاء</button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i>
+                        حفظ الدورة
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/responsive.js"></script>
+</body>
+</html>
+

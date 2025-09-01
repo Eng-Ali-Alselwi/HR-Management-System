@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تقييم الأداء - نظام إدارة الموارد البشرية</title>
+    <link rel="stylesheet" href="css/enhanced-style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .rating i {
+            color: #ddd;
+            font-size: 0.9rem;
+        }
+        
+        .rating i.filled {
+            color: #ffc107;
+        }
+        
+        .change {
+            font-weight: 600;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+        }
+        
+        .change.positive {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success-color);
+        }
+        
+        .change.negative {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger-color);
+        }
+        
+        .performance-stats {
+            display: grid;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .performance-stat {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .performance-stat h4 {
+            margin: 0;
+            font-size: 0.9rem;
+            color: var(--gray-700);
+            min-width: 120px;
+        }
+        
+        .stat-bar {
+            flex: 1;
+            height: 8px;
+            background: var(--gray-200);
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .stat-fill {
+            height: 100%;
+            background: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+        
+        .stat-bar span {
+            position: absolute;
+            right: 0;
+            top: -20px;
+            font-size: 0.8rem;
+            color: var(--gray-600);
+            font-weight: 500;
+        }
+        
+        .goals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .goal-card {
+            border: 1px solid var(--gray-200);
+            border-radius: var(--border-radius);
+            box-shadow: var(--card-shadow);
+            overflow: hidden;
+        }
+        
+        .goal-header {
+            padding: 1.25rem;
+            border-bottom: 1px solid var(--gray-200);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .goal-header h3 {
+            margin: 0;
+            color: var(--gray-800);
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        
+        .goal-content {
+            padding: 1.25rem;
+        }
+        
+        .goal-content p {
+            color: var(--gray-600);
+            margin-bottom: 1.25rem;
+            line-height: 1.6;
+        }
+        
+        .goal-progress {
+            margin-bottom: 1.25rem;
+        }
+        
+        .goal-progress .progress-bar {
+            height: 8px;
+            background: var(--gray-200);
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .goal-progress .progress-fill {
+            height: 100%;
+            background: var(--success-color);
+            transition: width 0.3s ease;
+        }
+        
+        .goal-progress span {
+            position: absolute;
+            right: 0;
+            top: -20px;
+            font-size: 0.8rem;
+            color: var(--gray-600);
+            font-weight: 500;
+        }
+        
+        .goal-meta {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .goal-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--gray-500);
+            font-size: 0.9rem;
+        }
+        
+        .goal-meta i {
+            color: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <button class="hamburger-menu" id="hamburgerMenu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="logo">
+                <i class="fas fa-users-cog"></i>
+                <span>نظام إدارة الموارد البشرية</span>
+            </div>
+            <div class="header-search">
+                <div class="search-container">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" class="search-input" placeholder="البحث في النظام...">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sidebar Overlay for Mobile -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="container" style="display: flex; gap: 2rem; margin-top: 2rem;">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <!-- Sidebar Close Button (Mobile Only) -->
+            <button class="sidebar-close" title="إغلاق القائمة">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <!-- Sidebar Search -->
+            <div class="sidebar-search">
+                <div class="search-container">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" class="search-input" placeholder="البحث في القائمة...">
+                </div>
+            </div>
+            
+            <nav>
+                <ul class="sidebar-menu">
+                    <li><a href="dashboard.html"><i class="fas fa-home"></i> الرئيسية</a></li>
+                    <li><a href="employees.html"><i class="fas fa-users"></i> إدارة الموظفين</a></li>
+                    <li><a href="performance.html" class="active"><i class="fas fa-star"></i> تقييم الأداء</a></li>
+                    <li><a href="training.html"><i class="fas fa-graduation-cap"></i> التدريب والتطوير</a></li>
+                    <li><a href="rewards.html"><i class="fas fa-trophy"></i> المكافآت والحوافز</a></li>
+                    <li><a href="attendance.html"><i class="fas fa-clock"></i> الحضور والانصراف</a></li>
+                    <li><a href="payroll.html"><i class="fas fa-money-bill-wave"></i> كشوف الرواتب</a></li>
+                    <li><a href="reports.html"><i class="fas fa-chart-bar"></i> التقارير والإحصائيات</a></li>
+                </ul>
+            </nav>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1 class="page-title">
+                    <i class="fas fa-star"></i>
+                    تقييم الأداء المستمر
+                </h1>
+                <p class="page-subtitle">إدارة وتتبع أداء الموظفين وتقييماتهم</p>
+                </div>
+                
+            <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                    <div class="stat-icon" style="color: var(--primary-color);">
+                            <i class="fas fa-star"></i>
+                        </div>
+                    <div class="stat-value">4.2/5</div>
+                    <div class="stat-label">متوسط الأداء</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                    <div class="stat-icon" style="color: var(--success-color);">
+                            <i class="fas fa-users"></i>
+                        </div>
+                    <div class="stat-value">142</div>
+                    <div class="stat-label">الموظفون المقيّمون</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                    <div class="stat-icon" style="color: var(--warning-color);">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                    <div class="stat-value">23</div>
+                    <div class="stat-label">التقييمات المعلقة</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                    <div class="stat-icon" style="color: var(--info-color);">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                    <div class="stat-value">15%</div>
+                    <div class="stat-label">معدل التحسن</div>
+                    </div>
+                </div>
+                
+                <!-- Performance Overview -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">نظرة عامة على الأداء</h2>
+                    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <select class="form-control" style="width: auto; min-width: 150px;">
+                                <option>جميع الأقسام</option>
+                                <option>الموارد البشرية</option>
+                                <option>التقنية</option>
+                                <option>الإدارة</option>
+                            </select>
+                        <select class="form-control" style="width: auto; min-width: 150px;">
+                                <option>آخر 3 أشهر</option>
+                                <option>آخر 6 أشهر</option>
+                                <option>آخر سنة</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                <div style="padding: 1.5rem;">
+                        <div class="performance-stats">
+                            <div class="performance-stat">
+                                <h4>ممتاز (5 نجوم)</h4>
+                                <div class="stat-bar">
+                                    <div class="stat-fill" style="width: 25%"></div>
+                                    <span>25%</span>
+                                </div>
+                            </div>
+                            <div class="performance-stat">
+                                <h4>جيد جداً (4 نجوم)</h4>
+                                <div class="stat-bar">
+                                    <div class="stat-fill" style="width: 45%"></div>
+                                    <span>45%</span>
+                                </div>
+                            </div>
+                            <div class="performance-stat">
+                                <h4>جيد (3 نجوم)</h4>
+                                <div class="stat-bar">
+                                    <div class="stat-fill" style="width: 20%"></div>
+                                    <span>20%</span>
+                                </div>
+                            </div>
+                            <div class="performance-stat">
+                                <h4>مقبول (2 نجوم)</h4>
+                                <div class="stat-bar">
+                                    <div class="stat-fill" style="width: 8%"></div>
+                                    <span>8%</span>
+                                </div>
+                            </div>
+                            <div class="performance-stat">
+                                <h4>ضعيف (1 نجمة)</h4>
+                                <div class="stat-bar">
+                                    <div class="stat-fill" style="width: 2%"></div>
+                                    <span>2%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Employee Performance List -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">تقييمات الموظفين</h2>
+                        <button class="btn btn-primary" onclick="openEvaluationModal()">
+                            <i class="fas fa-plus"></i>
+                            تقييم جديد
+                        </button>
+                    </div>
+                    
+                    <div class="table-container">
+                    <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>الموظف</th>
+                                    <th>القسم</th>
+                                    <th>التقييم الحالي</th>
+                                    <th>التقييم السابق</th>
+                                    <th>التغيير</th>
+                                    <th>آخر تقييم</th>
+                                    <th>الحالة</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                    <div style="display: flex; align-items: center; gap: 0.75rem;">
+                                        <div>
+                                            <div style="font-weight: 600; color: var(--gray-800);">أحمد محمد</div>
+                                            <div style="font-size: 0.85rem; color: var(--gray-500);">محلل موارد بشرية</div>
+                                        </div>
+                                        </div>
+                                    </td>
+                                <td style="color: var(--gray-600);">الموارد البشرية</td>
+                                    <td>
+                                        <div class="rating">
+                                            <i class="fas fa-star filled"></i>
+                                            <i class="fas fa-star filled"></i>
+                                            <i class="fas fa-star filled"></i>
+                                            <i class="fas fa-star filled"></i>
+                                            <i class="fas fa-star"></i>
+                                        <span style="font-weight: 500; color: var(--gray-700);">4.0</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="rating">
+                                            <i class="fas fa-star filled"></i>
+                                            <i class="fas fa-star filled"></i>
+                                            <i class="fas fa-star filled"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                        <span style="font-weight: 500; color: var(--gray-700);">3.0</span>
+                                        </div>
+                                    </td>
+                                    <td><span class="change positive">+1.0</span></td>
+                                <td style="color: var(--gray-600);">15 مارس 2024</td>
+                                <td><span class="badge bg-success">محدث</span></td>
+                                <td>
+                                    <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                                        <button class="btn btn-outline btn-sm" onclick="viewEmployeeDetails(1)">
+                                            <i class="fas fa-eye"></i> عرض التفاصيل
+                                        </button>
+                                        <button class="btn btn-primary btn-sm" onclick="newEvaluation(1)">
+                                            <i class="fas fa-star"></i> تقييم جديد
+                                        </button>
+                                    </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                    <div style="display: flex; align-items: center; gap: 0.75rem;">
+                                        <div>
+                                            <div style="font-weight: 600; color: var(--gray-800);">فاطمة أحمد</div>
+                                            <div style="font-size: 0.85rem; color: var(--gray-500);">مطور برمجيات</div>
+                                        </div>
+                                        </div>
+                                    </td>
+                                <td style="color: var(--gray-600);">التقنية</td>
+                                    <td>
+                                        <div class="rating">
+                                            <i class="fas fa-star filled"></i>
+                                            <i class="fas fa-star filled"></i>
+                                            <i class="fas fa-star filled"></i>
+                                            <i class="fas fa-star filled"></i>
+                                            <i class="fas fa-star filled"></i>
+                                        <span style="font-weight: 500; color: var(--gray-700);">5.0</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="rating">
+                                            <i class="fas fa-star filled"></i>
+                                            <i class="fas fa-star filled"></i>
+                                            <i class="fas fa-star filled"></i>
+                                            <i class="fas fa-star filled"></i>
+                                            <i class="fas fa-star"></i>
+                                        <span style="font-weight: 500; color: var(--gray-700);">4.0</span>
+                                        </div>
+                                    </td>
+                                    <td><span class="change positive">+1.0</span></td>
+                                <td style="color: var(--gray-600);">10 مارس 2024</td>
+                                <td><span class="badge bg-info">مكتمل</span></td>
+                                <td>
+                                    <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                                        <button class="btn btn-outline btn-sm" onclick="viewEmployeeDetails(2)">
+                                            <i class="fas fa-eye"></i> عرض التفاصيل
+                                        </button>
+                                        <button class="btn btn-success btn-sm" onclick="generateReport(2)">
+                                            <i class="fas fa-file-alt"></i> إصدار تقرير
+                                        </button>
+                                    </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                    <div style="display: flex; align-items: center; gap: 0.75rem;">
+                                        <div>
+                                            <div style="font-weight: 600; color: var(--gray-800);">محمد علي</div>
+                                            <div style="font-size: 0.85rem; color: var(--gray-500);">مدير قسم</div>
+                                        </div>
+                                        </div>
+                                    </td>
+                                <td style="color: var(--gray-600);">الإدارة</td>
+                                    <td>
+                                        <div class="rating">
+                                            <i class="fas fa-star filled"></i>
+                                            <i class="fas fa-star filled"></i>
+                                            <i class="fas fa-star filled"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                        <span style="font-weight: 500; color: var(--gray-700);">3.0</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="rating">
+                                            <i class="fas fa-star filled"></i>
+                                            <i class="fas fa-star filled"></i>
+                                            <i class="fas fa-star filled"></i>
+                                            <i class="fas fa-star filled"></i>
+                                            <i class="fas fa-star"></i>
+                                        <span style="font-weight: 500; color: var(--gray-700);">4.0</span>
+                                        </div>
+                                    </td>
+                                    <td><span class="change negative">-1.0</span></td>
+                                <td style="color: var(--gray-600);">5 مارس 2024</td>
+                                <td><span class="badge bg-warning">يحتاج متابعة</span></td>
+                                <td>
+                                    <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                                        <button class="btn btn-outline btn-sm" onclick="viewEmployeeDetails(3)">
+                                            <i class="fas fa-eye"></i> عرض التفاصيل
+                                        </button>
+                                        <button class="btn btn-warning btn-sm" onclick="createImprovementPlan(3)">
+                                            <i class="fas fa-chart-line"></i> خطة تحسين
+                                        </button>
+                                    </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Performance Goals -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">أهداف الأداء</h2>
+                        <button class="btn btn-primary" onclick="openGoalModal()">
+                            <i class="fas fa-plus"></i>
+                            إضافة هدف جديد
+                        </button>
+                    </div>
+                    
+                    <div class="goals-grid">
+                        <div class="goal-card">
+                            <div class="goal-header">
+                                <h3>تحسين مهارات القيادة</h3>
+                            <span class="badge bg-success">قيد التنفيذ</span>
+                            </div>
+                            <div class="goal-content">
+                                <p>تطوير مهارات القيادة والإدارة للموظفين في المناصب الإدارية</p>
+                                <div class="goal-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 60%"></div>
+                                        <span>60%</span>
+                                    </div>
+                                </div>
+                                <div class="goal-meta">
+                                    <span><i class="fas fa-calendar"></i> تاريخ الانتهاء: 30 أبريل 2024</span>
+                                    <span><i class="fas fa-users"></i> 15 موظف</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="goal-card">
+                            <div class="goal-header">
+                                <h3>زيادة الإنتاجية</h3>
+                            <span class="badge bg-info">مكتمل</span>
+                            </div>
+                            <div class="goal-content">
+                                <p>رفع مستوى الإنتاجية بنسبة 20% خلال الربع الأول</p>
+                                <div class="goal-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 100%"></div>
+                                        <span>100%</span>
+                                    </div>
+                                </div>
+                                <div class="goal-meta">
+                                    <span><i class="fas fa-calendar"></i> تاريخ الانتهاء: 31 مارس 2024</span>
+                                    <span><i class="fas fa-users"></i> 45 موظف</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Evaluation Modal -->
+    <div id="evaluationModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>تقييم أداء جديد</h3>
+                <button class="modal-close" onclick="closeEvaluationModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="evaluationForm">
+                    <div class="form-group">
+                        <label>اختر الموظف</label>
+                        <select class="form-control" required>
+                            <option>أحمد محمد - الموارد البشرية</option>
+                            <option>فاطمة أحمد - التقنية</option>
+                            <option>محمد علي - الإدارة</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>فترة التقييم</label>
+                        <select class="form-control" required>
+                            <option>الربع الأول 2024</option>
+                            <option>الربع الرابع 2023</option>
+                            <option>الربع الثالث 2023</option>
+                        </select>
+                    </div>
+                    
+                    <div style="margin: 1.5rem 0;">
+                        <h4 style="margin-bottom: 1rem; color: var(--gray-800);">معايير التقييم</h4>
+                        
+                        <div style="margin-bottom: 1rem;">
+                            <label style="display: block; margin-bottom: 0.5rem; color: var(--gray-700);">جودة العمل</label>
+                            <div class="rating-input" style="display: flex; gap: 0.5rem;">
+                                <i class="fas fa-star" data-rating="1" style="cursor: pointer; color: #ddd; font-size: 1.2rem;"></i>
+                                <i class="fas fa-star" data-rating="2" style="cursor: pointer; color: #ddd; font-size: 1.2rem;"></i>
+                                <i class="fas fa-star" data-rating="3" style="cursor: pointer; color: #ddd; font-size: 1.2rem;"></i>
+                                <i class="fas fa-star" data-rating="4" style="cursor: pointer; color: #ddd; font-size: 1.2rem;"></i>
+                                <i class="fas fa-star" data-rating="5" style="cursor: pointer; color: #ddd; font-size: 1.2rem;"></i>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-bottom: 1rem;">
+                            <label style="display: block; margin-bottom: 0.5rem; color: var(--gray-700);">الإنتاجية</label>
+                            <div class="rating-input" style="display: flex; gap: 0.5rem;">
+                                <i class="fas fa-star" data-rating="1" style="cursor: pointer; color: #ddd; font-size: 1.2rem;"></i>
+                                <i class="fas fa-star" data-rating="2" style="cursor: pointer; color: #ddd; font-size: 1.2rem;"></i>
+                                <i class="fas fa-star" data-rating="3" style="cursor: pointer; color: #ddd; font-size: 1.2rem;"></i>
+                                <i class="fas fa-star" data-rating="4" style="cursor: pointer; color: #ddd; font-size: 1.2rem;"></i>
+                                <i class="fas fa-star" data-rating="5" style="cursor: pointer; color: #ddd; font-size: 1.2rem;"></i>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-bottom: 1rem;">
+                            <label style="display: block; margin-bottom: 0.5rem; color: var(--gray-700);">العمل الجماعي</label>
+                            <div class="rating-input" style="display: flex; gap: 0.5rem;">
+                                <i class="fas fa-star" data-rating="1" style="cursor: pointer; color: #ddd; font-size: 1.2rem;"></i>
+                                <i class="fas fa-star" data-rating="2" style="cursor: pointer; color: #ddd; font-size: 1.2rem;"></i>
+                                <i class="fas fa-star" data-rating="3" style="cursor: pointer; color: #ddd; font-size: 1.2rem;"></i>
+                                <i class="fas fa-star" data-rating="4" style="cursor: pointer; color: #ddd; font-size: 1.2rem;"></i>
+                                <i class="fas fa-star" data-rating="5" style="cursor: pointer; color: #ddd; font-size: 1.2rem;"></i>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-bottom: 1rem;">
+                            <label style="display: block; margin-bottom: 0.5rem; color: var(--gray-700);">المبادرة</label>
+                            <div class="rating-input" style="display: flex; gap: 0.5rem;">
+                                <i class="fas fa-star" data-rating="1" style="cursor: pointer; color: #ddd; font-size: 1.2rem;"></i>
+                                <i class="fas fa-star" data-rating="2" style="cursor: pointer; color: #ddd; font-size: 1.2rem;"></i>
+                                <i class="fas fa-star" data-rating="3" style="cursor: pointer; color: #ddd; font-size: 1.2rem;"></i>
+                                <i class="fas fa-star" data-rating="4" style="cursor: pointer; color: #ddd; font-size: 1.2rem;"></i>
+                                <i class="fas fa-star" data-rating="5" style="cursor: pointer; color: #ddd; font-size: 1.2rem;"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>ملاحظات إضافية</label>
+                        <textarea class="form-control" rows="4" placeholder="أضف ملاحظاتك حول أداء الموظف..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>توصيات للتحسين</label>
+                        <textarea class="form-control" rows="3" placeholder="اقترح طرق لتحسين الأداء..."></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeEvaluationModal()">إلغاء</button>
+                <button class="btn btn-primary" onclick="saveEvaluation()">حفظ التقييم</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/script.js"></script>
+    <script src="js/performance.js"></script>
+    <script src="js/responsive.js"></script>
+</body>
+</html>

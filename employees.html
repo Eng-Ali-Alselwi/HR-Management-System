@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة الموظفين - نظام إدارة الموارد البشرية</title>
+    <link rel="stylesheet" href="css/enhanced-style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <button class="hamburger-menu" id="hamburgerMenu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="logo">
+                <i class="fas fa-users-cog"></i>
+                <span>نظام إدارة الموارد البشرية</span>
+            </div>
+            <div class="header-search">
+                <div class="search-container">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" class="search-input" placeholder="البحث في النظام...">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sidebar Overlay for Mobile -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="container" style="display: flex; gap: 2rem; margin-top: 2rem;">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <!-- Sidebar Close Button (Mobile Only) -->
+            <button class="sidebar-close" title="إغلاق القائمة">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <!-- Sidebar Search -->
+            <div class="sidebar-search">
+                <div class="search-container">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" class="search-input" placeholder="البحث في القائمة...">
+                </div>
+            </div>
+            
+            <nav>
+                <ul class="sidebar-menu">
+                    <li><a href="dashboard.html"><i class="fas fa-home"></i> الرئيسية</a></li>
+                    <li><a href="employees.html" class="active"><i class="fas fa-users"></i> إدارة الموظفين</a></li>
+                    <li><a href="performance.html"><i class="fas fa-star"></i> تقييم الأداء</a></li>
+                    <li><a href="training.html"><i class="fas fa-graduation-cap"></i> التدريب والتطوير</a></li>
+                    <li><a href="rewards.html"><i class="fas fa-trophy"></i> المكافآت والحوافز</a></li>
+                    <li><a href="attendance.html"><i class="fas fa-clock"></i> الحضور والانصراف</a></li>
+                    <li><a href="payroll.html"><i class="fas fa-money-bill-wave"></i> كشوف الرواتب</a></li>
+                    <li><a href="reports.html"><i class="fas fa-chart-bar"></i> التقارير والإحصائيات</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1 class="page-title">
+                    <i class="fas fa-users"></i>
+                    إدارة الموظفين
+                </h1>
+                <p class="page-subtitle">إدارة بيانات الموظفين والمعلومات الوظيفية</p>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="color: var(--primary-color);">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-value">456</div>
+                    <div class="stat-label">إجمالي الموظفين</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon" style="color: var(--success-color);">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <div class="stat-value">423</div>
+                    <div class="stat-label">الموظفون النشطون</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon" style="color: var(--warning-color);">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <div class="stat-value">33</div>
+                    <div class="stat-label">موظفون جدد</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon" style="color: var(--info-color);">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <div class="stat-value">8</div>
+                    <div class="stat-label">الأقسام</div>
+                </div>
+            </div>
+
+            <!-- Employee Actions -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-bolt"></i>
+                        إجراءات الموظفين
+                    </h2>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                    <button class="btn btn-primary" style="color: white;" onclick="showAddEmployeeModal()">
+                        <i class="fas fa-user-plus"></i>
+                        إضافة موظف جديد
+                    </button>
+                    <button class="btn btn-secondary" onclick="exportEmployees()">
+                        <i class="fas fa-file-export"></i>
+                        تصدير البيانات
+                    </button>
+                    <button class="btn btn-success" onclick="importEmployees()">
+                        <i class="fas fa-file-import"></i>
+                        استيراد البيانات
+                    </button>
+                    <button class="btn btn-warning" onclick="generateReport()">
+                        <i class="fas fa-chart-bar"></i>
+                        إنشاء تقرير
+                    </button>
+                </div>
+            </div>
+
+            <!-- Employee Filters -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-filter"></i>
+                        البحث والتصفية
+                    </h2>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                    <div class="form-group">
+                        <label class="form-label">البحث في الموظفين</label>
+                        <div class="input-group">
+                            <i class="fas fa-search"></i>
+                            <input type="text" class="form-control" id="searchEmployee" placeholder="ابحث عن موظف...">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">القسم</label>
+                        <select class="form-control" id="departmentFilter">
+                            <option value="">جميع الأقسام</option>
+                            <option value="hr">الموارد البشرية</option>
+                            <option value="social_security">الضمان الاجتماعي</option>
+                            <option value="protection">الحماية</option>
+                            <option value="rehabilitation">التأهيل الشامل</option>
+                            <option value="performance">الأداء الوظيفي</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">الحالة</label>
+                        <select class="form-control" id="statusFilter">
+                            <option value="">جميع الحالات</option>
+                            <option value="active">نشط</option>
+                            <option value="vacation">في إجازة</option>
+                            <option value="training">في تدريب</option>
+                            <option value="inactive">غير نشط</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Employees Table -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-table"></i>
+                        قائمة الموظفين
+                    </h2>
+                </div>
+                <div class="table-container">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>الإجراءات</th>
+                                <th>الحالة</th>
+                                <th>تاريخ التوظيف</th>
+                                <th>القسم</th>
+                                <th>المنصب</th>
+                                <th>البريد الإلكتروني</th>
+                                <th>اسم الموظف</th>
+                                <th>رقم الموظف</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="d-flex gap-2">
+                                        <button class="btn btn-outline btn-sm" title="عرض الملف">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn btn-outline btn-sm" title="تعديل">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-outline btn-sm" title="حذف">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="badge bg-success">نشط</span>
+                                </td>
+                                <td>15 يناير 2020</td>
+                                <td>الموارد البشرية</td>
+                                <td>مدير الموارد البشرية</td>
+                                <td>ahmed.mohammed@hrsd.gov.sa</td>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMTYiIGN5PSIxNiIgcj0iMTYiIGZpbGw9IiM2M2I2ZjMiLz4KPHN2ZyB4PSI4IiB5PSI4IiB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHZpZXdCb3g9IjAgMCAxNiAxNiIgZmlsbD0id2hpdGUiPgo8cGF0aCBkPSJNOCA4QzkuNjU2ODUgOCAxMSA2LjY1Njg1IDExIDVDMTEgMy4zNDMxNSA5LjY1Njg1IDIgOCAyQzYuMzQzMTUgMiA1IDMuMzQzMTUgNSA1QzUgNi42NTY4NSA2LjM0MzE1IDggOCA4WiIvPgo8cGF0aCBkPSJNOCAxMEM1Ljc5IDkgNCAxMC43OSA0IDEzVjE0SDEyVjEzQzEyIDEwLjc5IDEwLjIxIDkgOCAxMFoiLz4KPC9zdmc+Cjwvc3ZnPgo=" alt="صورة الموظف" style="width: 32px; height: 32px; border-radius: 50%;">
+                                        <span>أحمد محمد السعيد</span>
+                                    </div>
+                                </td>
+                                <td>#EMP001</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="d-flex gap-2">
+                                        <button class="btn btn-outline btn-sm" title="عرض الملف">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn btn-outline btn-sm" title="تعديل">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-outline btn-sm" title="حذف">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="badge bg-success">نشط</span>
+                                </td>
+                                <td>22 مارس 2021</td>
+                                <td>الضمان الاجتماعي</td>
+                                <td>أخصائي ضمان اجتماعي</td>
+                                <td>fatima.ali@hrsd.gov.sa</td>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMTYiIGN5PSIxNiIgcj0iMTYiIGZpbGw9IiNmNTkzYjMiLz4KPHN2ZyB4PSI4IiB5PSI4IiB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHZpZXdCb3g9IjAgMCAxNiAxNiIgZmlsbD0id2hpdGUiPgo8cGF0aCBkPSJNOCA4QzkuNjU2ODUgOCAxMSA2LjY1Njg1IDExIDVDMTEgMy4zNDMxNSA5LjY1Njg1IDIgOCAyQzYuMzQzMTUgMiA1IDMuMzQzMTUgNSA1QzUgNi42NTY4NSA2LjM0MzE1IDggOCA4WiIvPgo8cGF0aCBkPSJNOCAxMEM1Ljc5IDkgNCAxMC43OSA0IDEzVjE0SDEyVjEzQzEyIDEwLjc5IDEwLjIxIDkgOCAxMFoiLz4KPC9zdmc+Cjwvc3ZnPgo=" alt="صورة الموظف" style="width: 32px; height: 32px; border-radius: 50%;">
+                                        <span>فاطمة علي أحمد</span>
+                                    </div>
+                                </td>
+                                <td>#EMP002</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="d-flex gap-2">
+                                        <button class="btn btn-outline btn-sm" title="عرض الملف">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn btn-outline btn-sm" title="تعديل">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-outline btn-sm" title="حذف">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="badge bg-warning">في إجازة</span>
+                                </td>
+                                <td>10 سبتمبر 2019</td>
+                                <td>الحماية</td>
+                                <td>مختص حماية</td>
+                                <td>khalid.saad@hrsd.gov.sa</td>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMTYiIGN5PSIxNiIgcj0iMTYiIGZpbGw9IiM2M2I2ZjMiLz4KPHN2ZyB4PSI4IiB5PSI4IiB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHZpZXdCb3g9IjAgMCAxNiAxNiIgZmlsbD0id2hpdGUiPgo8cGF0aCBkPSJNOCA4QzkuNjU2ODUgOCAxMSA2LjY1Njg1IDExIDVDMTEgMy4zNDMxNSA5LjY1Njg1IDIgOCAyQzYuMzQzMTUgMiA1IDMuMzQzMTUgNSA1QzUgNi42NTY4NSA2LjM0MzE1IDggOCA4WiIvPgo8cGF0aCBkPSJNOCAxMEM1Ljc5IDkgNCAxMC43OSA0IDEzVjE0SDEyVjEzQzEyIDEwLjc5IDEwLjIxIDkgOCAxMFoiLz4KPC9zdmc+Cjwvc3ZnPgo=" alt="صورة الموظف" style="width: 32px; height: 32px; border-radius: 50%;">
+                                        <span>خالد سعد محمد</span>
+                                    </div>
+                                </td>
+                                <td>#EMP003</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="d-flex gap-2">
+                                        <button class="btn btn-outline btn-sm" title="عرض الملف">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn btn-outline btn-sm" title="تعديل">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-outline btn-sm" title="حذف">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="badge bg-success">نشط</span>
+                                </td>
+                                <td>05 يوليو 2022</td>
+                                <td>التأهيل الشامل</td>
+                                <td>أخصائي تأهيل</td>
+                                <td>sara.ahmed@hrsd.gov.sa</td>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMTYiIGN5PSIxNiIgcj0iMTYiIGZpbGw9IiNmNTkzYjMiLz4KPHN2ZyB4PSI4IiB5PSI4IiB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHZpZXdCb3g9IjAgMCAxNiAxNiIgZmlsbD0id2hpdGUiPgo8cGF0aCBkPSJNOCA4QzkuNjU2ODUgOCAxMSA2LjY1Njg1IDExIDVDMTEgMy4zNDMxNSA5LjY1Njg1IDIgOCAyQzYuMzQzMTUgMiA1IDMuMzQzMTUgNSA1QzUgNi42NTY4NSA2LjM0MzE1IDggOCA4WiIvPgo8cGF0aCBkPSJNOCAxMEM1Ljc5IDkgNCAxMC43OSA0IDEzVjE0SDEyVjEzQzEyIDEwLjc5IDEwLjIxIDkgOCAxMFoiLz4KPC9zdmc+Cjwvc3ZnPgo=" alt="صورة الموظف" style="width: 32px; height: 32px; border-radius: 50%;">
+                                        <span>سارة أحمد عبدالله</span>
+                                    </div>
+                                </td>
+                                <td>#EMP004</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="d-flex gap-2">
+                                        <button class="btn btn-outline btn-sm" title="عرض الملف">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn btn-outline btn-sm" title="تعديل">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-outline btn-sm" title="حذف">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="badge bg-info">في تدريب</span>
+                                </td>
+                                <td>18 نوفمبر 2023</td>
+                                <td>الأداء الوظيفي</td>
+                                <td>محلل أداء</td>
+                                <td>mohammed.abdullah@hrsd.gov.sa</td>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMTYiIGN5PSIxNiIgcj0iMTYiIGZpbGw9IiM2M2I2ZjMiLz4KPHN2ZyB4PSI4IiB5PSI4IiB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHZpZXdCb3g9IjAgMCAxNiAxNiIgZmlsbD0id2hpdGUiPgo8cGF0aCBkPSJNOCA4QzkuNjU2ODUgOCAxMSA2LjY1Njg1IDExIDVDMTEgMy4zNDMxNSA5LjY1Njg1IDIgOCAyQzYuMzQzMTUgMiA1IDMuMzQzMTUgNSA1QzUgNi42NTY4NSA2LjM0MzE1IDggOCA4WiIvPgo8cGF0aCBkPSJNOCAxMEM1Ljc5IDkgNCAxMC43OSA0IDEzVjE0SDEyVjEzQzEyIDEwLjc5IDEwLjIxIDkgOCAxMFoiLz4KPC9zdmc+Cjwvc3ZnPgo=" alt="صورة الموظف" style="width: 32px; height: 32px; border-radius: 50%;">
+                                        <span>محمد عبدالله الزهراني</span>
+                                    </div>
+                                </td>
+                                <td>#EMP005</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <div class="card">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div class="pagination-info">
+                        عرض 1-5 من 456 موظف
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-outline" disabled>
+                            <i class="fas fa-chevron-right"></i>
+                            السابق
+                        </button>
+                        <button class="btn btn-outline">
+                            التالي
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Employee Modal -->
+    <div id="addEmployeeModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">إضافة موظف جديد</h3>
+                <button class="modal-close" onclick="closeAddEmployeeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <form class="modal-body" id="addEmployeeForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">الاسم الأول</label>
+                        <input type="text" class="form-control" id="empFirstName" name="empFirstName" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">الاسم الأخير</label>
+                        <input type="text" class="form-control" id="empLastName" name="empLastName" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">البريد الإلكتروني</label>
+                        <input type="email" class="form-control" id="empEmail" name="empEmail" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">رقم الهاتف</label>
+                        <input type="tel" class="form-control" id="empPhone" name="empPhone" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">القسم</label>
+                        <select class="form-control" id="empDepartment" name="empDepartment" required>
+                            <option value="">اختر القسم</option>
+                            <option value="hr">الموارد البشرية</option>
+                            <option value="social_security">الضمان الاجتماعي</option>
+                            <option value="protection">الحماية</option>
+                            <option value="rehabilitation">التأهيل الشامل</option>
+                            <option value="performance">الأداء الوظيفي</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">المنصب</label>
+                        <input type="text" class="form-control" id="empPosition" name="empPosition" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">الراتب</label>
+                        <input type="number" class="form-control" id="empSalary" name="empSalary" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">تاريخ بداية العمل</label>
+                        <input type="date" class="form-control" id="empStartDate" name="empStartDate" required>
+                    </div>
+                </div>
+                
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeAddEmployeeModal()">
+                        إلغاء
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i>
+                        حفظ الموظف
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script src="js/employees.js"></script>
+    <script src="js/responsive.js"></script>
+</body>
+</html>
+
